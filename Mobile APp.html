@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tenda Clone UI Advanced</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f5f5f7;
+      color: #333;
+    }
+
+    .header {
+      background: linear-gradient(90deg, #f36f21, #ff8c42);
+      padding: 15px 20px;
+      color: white;
+      font-size: 26px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .container {
+      display: flex;
+      min-height: calc(100vh - 60px);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: #fff;
+      border-right: 1px solid #ddd;
+      padding-top: 15px;
+      transition: width 0.3s;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 20px;
+      color: #333;
+      text-decoration: none;
+      font-size: 15px;
+      border-bottom: 1px solid #f0f0f0;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .sidebar a:hover {
+      background: #f0f0f0;
+      color: #f36f21;
+    }
+
+    .sidebar a.active {
+      background: #f36f21;
+      color: white;
+    }
+
+    .sidebar i {
+      width: 20px;
+      text-align: center;
+    }
+
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 30px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid #ddd;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      font-size: 22px;
+      color: #444;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 5px;
+      color: #555;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 15px;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: #f36f21;
+      box-shadow: 0 0 5px rgba(243,111,33,0.3);
+      outline: none;
+    }
+
+    .btn-area {
+      margin-top: 20px;
+      text-align: right;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.2s, transform 0.2s;
+    }
+
+    .ok-btn {
+      background: #f36f21;
+      color: white;
+    }
+
+    .ok-btn:hover {
+      background: #ff7e42;
+      transform: translateY(-2px);
+    }
+
+    .cancel-btn {
+      background: #ddd;
+      margin-left: 12px;
+    }
+
+    .cancel-btn:hover {
+      background: #ccc;
+      transform: translateY(-2px);
+    }
+
+    /* Show password toggle */
+    .password-toggle {
+      position: relative;
+    }
+
+    .password-toggle i {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      cursor: pointer;
+      color: #888;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+      }
+      .sidebar a {
+        flex: 1;
+        text-align: center;
+        border-bottom: none;
+        border-right: 1px solid #eee;
+      }
+      .sidebar a:last-child {
+        border-right: none;
+      }
+    }
+    .jass{
+        color:red;
+    }
+    .jass:hover{
+        background-color: red;
+    }
+    label{
+        width: 100px;
+        display: inline-block;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    Tenda Clone
+    <i class="fas fa-network-wired"></i>
+  </div>
+
+  <div class="container">
+    <div class="sidebar">
+        <a href="#" class="jass"><i class="fas fa-home">&nbsp; Home</i></a>
+      <a href="#"><i class="fas fa-tachometer-alt"></i>Status</a>
+      <a href="#"><i class="fas fa-wifi"></i>Internet Settings</a>
+      <a href="#"><i class="fas fa-signal"></i>Wireless Settings</a>
+      <a href="#"><i class="fas fa-tachometer-alt"></i>Bandwidth Control</a>
+      <a href="#"><i class="fas fa-share-alt"></i>Wireless Repeating</a>
+      <a href="#"><i class="fas fa-user-lock"></i>Parental Controls</a>
+      <a href="#"><i class="fas fa-cogs"></i>Advanced</a>
+      <a href="#" class="active"><i class="fas fa-user-shield"></i>Administration</a>
+    </div>
+
+    <div class="content">
+      <div class="card">
+        <h2>Login Password</h2>
+        <label>New Password</label>
+        <div class="password-toggle">
+          <input type="password" id="newPassword" placeholder="Must be numbers and letters" autofocus />
+          <i class="fas fa-eye" onclick="togglePassword('newPassword', this)"></i>
+        </div>
+
+        <label>Repeat New Password</label>
+        <div class="password-toggle">
+          <input type="password" id="repeatPassword" placeholder="Repeat New Password" />
+          <i class="fas fa-eye" onclick="togglePassword('repeatPassword', this)"></i>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>WAN Parameters</h2>
+
+        <label>Server Name</label>
+        <select>
+          <option>Default</option>
+        </select>
+
+        <label>Service Name</label>
+        <select>
+          <option>Default</option>
+        </select>
+
+        <label>MTU</label>
+        <input type="number" value="1480" />
+
+        <label>Clone MAC</label>
+        <select>
+          <option>Restore Factory MAC</option>
+        </select>
+
+        <label>WAN Speed</label>
+        <select>
+          <option>Auto</option>
+        </select>
+      </div>
+ <fieldset>
+      <div>
+        <legend><h2>WAN Speed</h2></legend>
+        <select required>
+            <option>1000M Full Duplex</option>
+            <option>100M Half Duplex</option>
+            <option>10M Half Duplex </option>
+        </select>
+      </div>
+      </fieldset>
+      <legend><h3>LAN Parameters</h3></legend>
+      <div>
+        <fieldset>
+            <legend>LAN IP</legend>
+            <input type="text" placeholder="192.168.0.1" translate="yes" >
+        </fieldset>
+      </div>
+      <div>
+        <b>DHCP Server</b>
+        <input type="checkbox">Enable
+        <br>
+        <p>Start IP</p>
+        192.168.0<input type="text" placeholder="100" size="4px">
+
+      </div>
+      <form>
+        <label>Name :</label>
+        <br>
+        <input type="text">
+        <label>Father Name</label>
+        <br>
+        <input type="text">
+        <label>Gmail</label>
+        <br>
+        <input type="text">
+        
+        <input type="submit">
+
+      </form>
+      <div>
+        <h1>1000<del>15000</del></h1>
+      </div>
+      <dl>How can i help you</dl>
+      <dialog>shoaib</dialog>
+      <meter>10cm</meter>
+      <summary>Shoaib</summary>
+      <progress>100%</progress>
+      <div class="btn-area">
+        <button class="ok-btn" onclick="saveSettings()">OK</button>
+        <button class="cancel-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword(id, icon) {
+      const input = document.getElementById(id);
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.classList.remove('fa-eye');
+        icon.classList.add('fa-eye-slash');
+      } else {
+        input.type = 'password';
+        icon.classList.remove('fa-eye-slash');
+        icon.classList.add('fa-eye');
+      }
+    }
+
+    function saveSettings() {
+      alert('Settings have been saved successfully!');
+    }
+  </script>
+</body>
+</html>
